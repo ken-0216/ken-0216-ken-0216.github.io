@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>闫峻豪 - 个人主页</title>
+    
+    <!-- 1. 引入Normalize.css统一浏览器默认样式 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <!-- 2. 引入Font Awesome图标库（稳定CDN） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 3. 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6', // 主色调：蓝色
+                        secondary: '#1f2937', // 次要色调：深灰
+                        accent: '#f97316', // 强调色：橙色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'Microsoft YaHei', 'Helvetica Neue', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                -webkit-text-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Safari兼容 */
+            }
+            .section-padding {
+                padding: clamp(2rem, 5vw, 5rem) 0;
+            }
+            /* 为backdrop-blur添加降级，兼容旧浏览器 */
+            .backdrop-blur-sm {
+                background-color: rgba(255, 255, 255, 0.9);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
+            }
+            /* 图片加载失败兜底样式 */
+            .img-fallback {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #f3f4f6;
+                color: #6b7280;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="text-primary font-bold text-xl">闫峻豪的主页</a>
+                
+                <!-- 桌面端导航 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors">关于我</a>
+                    <a href="#skills" class="text-gray-700 hover:text-primary transition-colors">技能</a>
+                    <a href="#projects" class="text-gray-700 hover:text-primary transition-colors">项目经历</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">联系我</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-gray-700 hover:text-primary">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#about" class="block text-gray-700 hover:text-primary transition-colors">关于我</a>
+                <a href="#skills" class="block text-gray-700 hover:text-primary transition-colors">技能</a>
+                <a href="#projects" class="block text-gray-700 hover:text-primary transition-colors">项目经历</a>
+                <a href="#contact" class="block text-gray-700 hover:text-primary transition-colors">联系我</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页/英雄区 -->
+    <section id="home" class="min-h-screen flex items-center pt-16 bg-gradient-to-br from-primary/5 to-secondary/5">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/2 text-center md:text-left">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-secondary mb-4 text-shadow">
+                        你好，我是 <span class="text-primary">闫峻豪</span>
+                    </h1>
+                    <p class="text-[clamp(1.1rem,2vw,1.3rem)] text-gray-600 mb-8 max-w-xl mx-auto md:mx-0">
+                        计算机科学与技术硕士，兼具供应链管理与少儿编程教育经验，擅长数据分析与技术落地。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#contact" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-md">
+                            联系我
+                        </a>
+                        <a href="#projects" class="px-8 py-3 border border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors">
+                            查看我的经历
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 mx-auto rounded-full overflow-hidden border-4 border-primary/20 shadow-xl">
+                            <img src="https://i.ibb.co/GvKfTTsp/1.png" alt="闫峻豪头像" class="w-full h-full object-cover object-position: top" onError="this.onerror=null;this.parentElement.classList.add('img-fallback');this.parentElement.innerHTML='<i class=\'fas fa-user text-4xl mb-2\'></i><br>个人头像';">
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-accent text-white w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
+                            多领域
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="section-padding bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-center mb-12">关于我</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-gray-50 rounded-xl p-8 shadow-sm">
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        我是闫峻豪，1995年出生，菲律宾雷蒙马赛科技大学计算机科学与技术硕士，拥有跨学科的教育背景（本科宝石材料工艺学、硕士计算机）和多元化的工作经历（供应链管理、少儿编程教育）。
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        具备扎实的计算机技术基础（人工智能、云计算、数据处理），同时拥有丰富的实战经验：既主导过供应链成本优化、供应商管理，也搭建过少儿编程课程体系、实现高转化率的招生推广，擅长技术与业务的结合落地。
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-calendar text-primary"></i>
+                            <span>出生年月: 1995-02</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                            <span>所在地: 鹿邑/亳州</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <span>邮箱: yanjunhao0216@126.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-phone text-primary"></i>
+                            <span>电话: 155-5529-9880</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-center mb-12">我的技能</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 技能卡片1 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Python（数据处理）</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <p class="text-gray-600">熟练使用Python进行数据处理与分析，掌握机器学习基础及轻量级算法优化。</p>
+                </div>
+                
+                <!-- 技能卡片2 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">AWS Lambda</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+                    </div>
+                    <p class="text-gray-600">熟悉AWS Lambda云服务，能基于其开发低成本分布式应用，如农业数据采集系统。</p>
+                </div>
+                
+                <!-- 技能卡片3 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fab fa-microsoft"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Office（VBA自动化）</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+                    </div>
+                    <p class="text-gray-600">精通Office套件及VBA自动化，能优化财务、采购流程，提升办公效率30%+。</p>
+                </div>
+                
+                <!-- 技能卡片4 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">供应链成本控制</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-primary h-2.5 rounded-full" style="width: 95%"></div>
+                    </div>
+                    <p class="text-gray-600">擅长供应商管理、成本核算，通过谈判实现采购成本降低12%，挽回损失10万元。</p>
+                </div>
+                
+                <!-- 技能卡片5 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">少儿编程教学</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+                    </div>
+                    <p class="text-gray-600">精通Scratch/EV3等少儿编程课程体系，试听转化率35%，完课率92%。</p>
+                </div>
+                
+                <!-- 技能卡片6 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-photo-film"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">设计/剪辑（PS/PR/剪映）</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <p class="text-gray-600">掌握PS/PR/剪映等工具，能独立完成课程宣传物料制作，支撑招生推广。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示 -->
+    <section id="projects" class="section-padding bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-center mb-12">项目经历</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- 项目卡片1：基于AWS Lambda的农业数据采集系统 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1628636472640-29514555805f?w=600&auto=format&fit=crop" alt="农业数据采集系统" class="w-full h-full object-cover transition-transform group-hover:scale-105" onError="this.onerror=null;this.parentElement.classList.add('img-fallback');this.parentElement.innerHTML='<i class=\'fas fa-cloud text-4xl mb-2\'></i><br>AWS农业数据采集';">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">基于AWS Lambda的农业数据采集系统</h3>
+                        <p class="text-gray-600 mb-4">为菲律宾农村地区开发的低成本数据采集系统，优化数据压缩算法，传输延迟降低35%，获课程最佳设计奖。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">AWS Lambda</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">数据压缩</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">分布式系统</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-gray-500"><i class="fas fa-calendar-alt mr-1"></i> 2023-2024</span>
+                            <span class="text-gray-500"><i class="fas fa-user mr-1"></i> 核心开发</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片2：少儿机器人编程课程体系搭建 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596464716171-991659acbc16?w=600&auto=format&fit=crop" alt="少儿编程课程体系搭建" class="w-full h-full object-cover transition-transform group-hover:scale-105" onError="this.onerror=null;this.parentElement.classList.add('img-fallback');this.parentElement.innerHTML='<i class=\'fas fa-robot text-4xl mb-2\'></i><br>少儿编程教学';">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">少儿机器人编程课程体系搭建</h3>
+                        <p class="text-gray-600 mb-4">设计3-12岁Scratch/EV3课程体系，优化排课策略，完课率达92%；打造体验课模板，试听转化率35%。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">课程运营</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Scratch</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">招生转化</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-gray-500"><i class="fas fa-calendar-alt mr-1"></i> 2024.09-至今</span>
+                            <span class="text-gray-500"><i class="fas fa-user mr-1"></i> 课程顾问/授课老师</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片3：化妆用品供应链成本优化项目 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551244072-5d1212299189?w=600&auto=format&fit=crop" alt="供应链成本优化" class="w-full h-full object-cover transition-transform group-hover:scale-105" onError="this.onerror=null;this.parentElement.classList.add('img-fallback');this.parentElement.innerHTML='<i class=\'fas fa-chart-pie text-4xl mb-2\'></i><br>供应链成本优化';">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">化妆用品供应链成本优化项目</h3>
+                        <p class="text-gray-600 mb-4">管理4城供应链，建立32家供应商名录，采购成本降低12%；优化财务流程，效率提升30%，合同纠纷零记录。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">供应链管理</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">成本控制</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">流程优化</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-gray-500"><i class="fas fa-calendar-alt mr-1"></i> 2019.12-2022.08</span>
+                            <span class="text-gray-500"><i class="fas fa-user mr-1"></i> 经理助理</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片4：基于LSTM网络的台风历史数据分析 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1624953587687-daf255b6b80a?w=600&auto=format&fit=crop" alt="台风数据分析" class="w-full h-full object-cover transition-transform group-hover:scale-105" onError="this.onerror=null;this.parentElement.classList.add('img-fallback');this.parentElement.innerHTML='<i class=\'fas fa-chart-line text-4xl mb-2\'></i><br>LSTM台风分析';">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">基于LSTM网络的台风历史数据分析</h3>
+                        <p class="text-gray-600 mb-4">在校人工智能实验室项目，使用LSTM神经网络分析台风历史数据，探索机器学习在气象数据分析中的应用。</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">LSTM</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">机器学习</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">数据分析</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-gray-500"><i class="fas fa-calendar-alt mr-1"></i> 2023-2024</span>
+                            <span class="text-gray-500"><i class="fas fa-user mr-1"></i> 科研实践</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-center mb-12">联系我</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 联系信息 -->
+                <div class="bg-white rounded-xl p-8 shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6">联系方式</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">邮箱</p>
+                                <p class="text-gray-800">yanjunhao0216@126.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">电话</p>
+                                <p class="text-gray-800">155-5529-9880</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">地址</p>
+                                <p class="text-gray-800">鹿邑县/亳州市（根据工作地点调整）</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-lg font-medium mb-4">个人技能标签</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Python数据处理</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">供应链管理</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">少儿编程教学</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">成本控制</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">AWS Lambda</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系表单 -->
+                <div class="bg-white rounded-xl p-8 shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6">发送消息</h3>
+                    
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-2">姓名</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的姓名">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的邮箱">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">消息</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您想对我说的话"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-sm">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-secondary text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="mb-4 md:mb-0">&copy; 2026 闫峻豪 - 个人主页. 保留所有权利.</p>
+                <div class="flex gap-4">
+                    <a href="#home" class="text-gray-300 hover:text-white transition-colors">首页</a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition-colors">关于我</a>
+                    <a href="#skills" class="text-gray-300 hover:text-white transition-colors">技能</a>
+                    <a href="#projects" class="text-gray-300 hover:text-white transition-colors">项目经历</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors">联系我</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript（优化兼容版） -->
+    <script>
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+        
+        // 平滑滚动（兼容版）
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动端菜单
+                mobileMenu.classList.add('hidden');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // 检测是否支持平滑滚动，不支持则降级
+                    if ('scrollBehavior' in document.documentElement.style) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        window.scrollTo(0, targetElement.offsetTop - 80);
+                    }
+                }
+            });
+        });
+        
+        // 表单提交处理
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 简单的表单验证
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !message) {
+                alert('请填写所有必填字段！');
+                return;
+            }
+            
+            // 模拟表单提交
+            alert('消息发送成功！我会尽快回复您。');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
